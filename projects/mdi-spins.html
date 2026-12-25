@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDI Spins — Stern-Gerlach Lab | MDI Companion</title>
+<meta name="description" content="Simulated Stern-Gerlach experiments built on MDI and MDI-3D, with interference fringes, a Bloch sphere and eleven guided labs.">
+<link rel="icon" href="../images/mdilogo.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><img src="../images/mdilogo.png" alt="MDI logo"> MDI Companion</a>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="mdi.html" class="active">Projects</a>
+      <a href="figures.html">Figures</a>
+      <a href="../documentation.html">Documentation</a>
+      <a href="../errata.html">Errata</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>MDI Spins</h1>
+  <p class="lede">Simulated Stern-Gerlach experiments with spin-1/2, spin-1, and SU(3) atoms, built
+    on MDI and MDI-3D. Wire up analyzers, magnets, and counters, send atoms through one at a time
+    or by the thousand, and compare the counts with theory.</p>
+
+  <p><a href="https://github.com/heddle/mdi_spins">View mdi_spins on GitHub</a> &middot;
+    <a href="https://github.com/heddle/mdi_spins/releases/latest">Latest release</a></p>
+
+  <p><a href="https://github.com/heddle/mdi_spins/releases/latest/download/mdi_spins-runnable.zip">Download the latest runnable ZIP</a></p>
+  <p>Extract the ZIP, open a terminal in the extracted folder, and run
+    <code>java -jar mdi_spins.jar</code>. Use Java 17 or newer and keep the bundled
+    <code>lib</code> folder next to the JAR. No Maven build is required.</p>
+
+  <p>Before publication, the release workflow smoke-tests the runnable ZIP on Linux, Windows, Intel macOS, and Apple Silicon macOS with Java 17, launching it without Maven.</p>
+
+  <h2>Getting Started</h2>
+  <p>Pick an experiment from the <strong>Labs</strong> menu. Eleven labs lead from splitting a beam
+    to interference, the sign change of a full turn, an unknown state to work out, spin 1, and the
+    three states of SU(3). Each has notes under the bench.</p>
+  <p>To build your own, click a device in the palette, then click the bench to place it. Click
+    <strong>Connect</strong> to wire devices together, or drop a new device on a wire to insert it
+    there. The <strong>i</strong> button on each view explains how to use it and the physics
+    behind it.</p>
+
+  <h2 id="gallery">Gallery</h2>
+  <div class="gallery-grid">
+    <figure>
+      <a href="../images/gallery/spins-fringes.png"><img src="../images/gallery/spins-fringes.png"
+        alt="A spin interferometer on the bench beside a plot of measured points following a theoretical fringe curve"
+        width="1536" height="836"></a>
+      <figcaption>A spin interferometer with a magnet in its upper beam. The fringe plot compares
+        100 simulated atoms at each angle (blue) with theory (orange): the original state returns
+        only after two full turns.</figcaption>
+    </figure>
+    <figure>
+      <a href="../images/gallery/spins-bloch.png"><img src="../images/gallery/spins-bloch.png"
+        alt="A magnet selected on the bench, with its fringe curve and a 3D Bloch sphere showing the spin before and after"
+        width="1536" height="836"></a>
+      <figcaption>The &ldquo;Turning the spin&rdquo; lab. The Bloch sphere, a live MDI-3D view, shows
+        the spin before (pale) and after the selected magnet, with the path of the turn in
+        red.</figcaption>
+    </figure>
+    <figure>
+      <a href="../images/gallery/spins-su3.png"><img src="../images/gallery/spins-su3.png"
+        alt="Two analyzers set to Gell-Mann matrices lambda 3 and lambda 1, feeding three counters"
+        width="1536" height="836"></a>
+      <figcaption>The SU(3) lab: analyzers are set to Gell-Mann matrices instead of directions in
+        space, and most split the atoms three ways.</figcaption>
+    </figure>
+  </div>
+
+  <h2>What It Demonstrates</h2>
+  <ul>
+    <li>Devices and wires as MDI items: drag, connect, insert, and delete, with undo and redo</li>
+    <li>Linked views: the bench, an sPlot fringe plot, and an MDI-3D Bloch sphere follow every
+      change to the experiment</li>
+    <li>Information pages for each view, built on <code>AbstractViewInfo</code></li>
+    <li>A quantum engine kept separate from the Swing code, with labs defined in JSON files</li>
+  </ul>
+
+  <h2>Build from source</h2>
+  <pre><code>git clone https://github.com/heddle/mdi_spins.git
+cd mdi_spins
+mvn compile exec:java</code></pre>
+  <p>MDI Spins requires Java 17 or newer and uses MDI 1.3.0 and MDI-3D 1.0.5, which Maven resolves
+    automatically from Maven Central. The Bloch sphere needs OpenGL; everything else works
+    without it.</p>
+
+  <h2>Credits and License</h2>
+  <p>Based on SPINS, copyright 2002 David H. McIntyre, Oregon State University, written by Lichun
+    Jia and David H. McIntyre after the original Macintosh program by Daniel V. Schroeder. MDI Spins
+    is free software under the GNU General Public License, version 3 or later.</p>
+</main>
+
+<footer class="site-footer">
+  <p>MDI Companion Site &middot; source on <a href="https://github.com/heddle/mdi-companion">GitHub</a>
+  &middot; core framework by <a href="https://github.com/heddle">David Heddle</a></p>
+</footer>
+
+</body>
+</html>
