@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDI Schrödinger — Quantum Mechanics in One Dimension | MDI Companion</title>
+<meta name="description" content="Bound states, scattering, wave packets and energy bands in one dimension, built on MDI, with twenty-nine guided labs.">
+<link rel="icon" href="../images/mdilogo.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><img src="../images/mdilogo.png" alt="MDI logo"> MDI Companion</a>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="mdi.html" class="active">Projects</a>
+      <a href="figures.html">Figures</a>
+      <a href="../documentation.html">Documentation</a>
+      <a href="../errata.html">Errata</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>MDI Schr&ouml;dinger</h1>
+  <p class="lede">The Schr&ouml;dinger equation in one dimension, built on MDI. Shape a potential from
+    wells, barriers, walls, and delta functions, or pick a smooth one, and see its bound states,
+    scattering, moving wave packets, and energy bands.</p>
+
+  <p><a href="https://github.com/heddle/mdi_schrodinger">View mdi_schrodinger on GitHub</a> &middot;
+    <a href="https://github.com/heddle/mdi_schrodinger/releases/latest">Latest release</a></p>
+
+  <p><a href="https://github.com/heddle/mdi_schrodinger/releases/latest/download/mdi_schrodinger-runnable.zip">Download the latest runnable ZIP</a></p>
+  <p>Extract the ZIP, open a terminal in the extracted folder, and run
+    <code>java -jar mdi_schrodinger.jar</code>. Use Java 17 or newer and keep the bundled
+    <code>lib</code> folder next to the JAR. No Maven build is required.</p>
+
+  <p>Before publication, the release workflow smoke-tests the runnable ZIP on Linux, Windows, Intel macOS, and Apple Silicon macOS with Java 17, launching it without Maven.</p>
+
+  <h2>Getting Started</h2>
+  <p>Pick an experiment from the <strong>Labs</strong> menu. Twenty-nine labs lead from a particle in
+    a box and tunneling to resonances, wave packets, the vibrations of a hydrogen molecule, and the
+    bands of a crystal. Each has notes under the plots.</p>
+  <p>To explore on your own, drag the edges and steps of the potential, or type numbers. Drag the
+    energy line between two levels and the wavefunction runs away, which shows why energy is
+    quantized. The <strong>i</strong> button on each view explains how to use it and the physics
+    behind it.</p>
+
+  <h2 id="gallery">Gallery</h2>
+  <div class="gallery-grid">
+    <figure>
+      <a href="../images/gallery/schrodinger-deltas.png"><img src="../images/gallery/schrodinger-deltas.png"
+        alt="Two attractive delta functions with the wavefunction and its slope, a close look at one edge, and a table of averages"
+        width="1632" height="890"></a>
+      <figcaption>The &ldquo;Two delta functions&rdquo; lab. The wavefunction and its slope share one
+        x axis with the potential. At an Edge shows that the wavefunction matches at a delta function
+        while its slope jumps, by just the amount the equation calls for.</figcaption>
+    </figure>
+    <figure>
+      <a href="../images/gallery/schrodinger-packet.png"><img src="../images/gallery/schrodinger-packet.png"
+        alt="A wave packet partly trapped between two barriers, above a plot of the probabilities on the left, on the right and inside"
+        width="1632" height="890"></a>
+      <figcaption>A wave packet partly caught between two barriers, leaking out on both sides. It can
+        be played, or dragged to any time.</figcaption>
+    </figure>
+    <figure>
+      <a href="../images/gallery/schrodinger-bands.png"><img src="../images/gallery/schrodinger-bands.png"
+        alt="A single delta function beside the energy bands of an endless row of them, with the curve of a free particle"
+        width="1632" height="890"></a>
+      <figcaption>The energy bands of an endless row of delta functions (blue), with the free-particle
+        curve (dashed) to show where the gaps open.</figcaption>
+    </figure>
+  </div>
+
+  <h2>What It Demonstrates</h2>
+  <ul>
+    <li>Linked views: every plot and table follows the potential and the energy as you drag them</li>
+    <li>sPlot plots lined up on one axis, with legends that find their own place</li>
+    <li>Information pages for each view, built on <code>AbstractViewInfo</code></li>
+    <li>A solver kept separate from the Swing code and checked against textbook results, with labs
+      defined in JSON files</li>
+  </ul>
+
+  <h2>Build from source</h2>
+  <pre><code>git clone https://github.com/heddle/mdi_schrodinger.git
+cd mdi_schrodinger
+mvn compile exec:java</code></pre>
+  <p>MDI Schr&ouml;dinger requires Java 17 or newer and uses MDI 1.4.1, which Maven resolves
+    automatically from Maven Central. It is free software under the MIT License.</p>
+</main>
+
+<footer class="site-footer">
+  <p>MDI Companion Site &middot; source on <a href="https://github.com/heddle/mdi-companion">GitHub</a>
+  &middot; core framework by <a href="https://github.com/heddle">David Heddle</a></p>
+</footer>
+
+</body>
+</html>
