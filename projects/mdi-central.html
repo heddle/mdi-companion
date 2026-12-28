@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDI Central Potentials — Atoms, Nuclei and Scattering in Three Dimensions | MDI Companion</title>
+<meta name="description" content="Bound states, 3D orbitals, scattering, nuclear shells and charmonium in a central potential, built on MDI and mdi-3D, with twenty-nine guided labs.">
+<link rel="icon" href="../images/mdilogo.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><img src="../images/mdilogo.png" alt="MDI logo"> MDI Companion</a>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="mdi.html" class="active">Projects</a>
+      <a href="figures.html">Figures</a>
+      <a href="../documentation.html">Documentation</a>
+      <a href="../errata.html">Errata</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>MDI Central Potentials</h1>
+  <p class="lede">The Schr&ouml;dinger equation in three dimensions, for a potential that depends only
+    on the distance from the center. Built on MDI and mdi-3D, it shows energy levels, orbitals you can
+    turn and cut open, scattering, and real systems from hydrogen to lead and charmonium.</p>
+
+  <p><a href="https://github.com/heddle/mdi_central">View mdi_central on GitHub</a> &middot;
+    <a href="https://github.com/heddle/mdi_central/releases/latest">Latest release</a></p>
+
+  <p><a href="https://github.com/heddle/mdi_central/releases/latest/download/mdi_central-runnable.zip">Download the latest runnable ZIP</a></p>
+  <p>Extract the ZIP, open a terminal in the extracted folder, and run
+    <code>java -jar mdi_central.jar</code>. Use Java 17 or newer and keep the bundled
+    <code>lib</code> folder next to the JAR. No Maven build is required.</p>
+
+  <p>Before publication, the release workflow smoke-tests the runnable ZIP on Linux, Windows, Intel macOS, and Apple Silicon macOS with Java 17, launching it without Maven.</p>
+
+  <h2>Getting Started</h2>
+  <p>Pick an experiment from the <strong>Labs</strong> menu. Twenty-nine labs lead from hydrogen and
+    the shapes of orbitals to an atom that gives off light, resonances, Rutherford&rsquo;s experiment,
+    the magic numbers of nuclei, and heavy quarks. Each has notes under the plots.</p>
+  <p>To explore on your own, choose a potential and move its sliders. Drag the energy line between two
+    levels and the wave runs away, which shows why energy is quantized. Drag it above zero and the
+    particle becomes a beam that scatters. The <strong>i</strong> button on each view explains how to
+    use it and the physics behind it.</p>
+
+  <h2 id="gallery">Gallery</h2>
+  <div class="gallery-grid">
+    <figure>
+      <a href="../images/gallery/central-orbital.png"><img src="../images/gallery/central-orbital.png"
+        alt="A 3d state of hydrogen: its effective potential and radial wave, its four lobes in three dimensions, and a slice through them"
+        width="1632" height="890"></a>
+      <figcaption>A 3d state of hydrogen, with a slice through it. The surface holds 80% of the
+        chance of finding the electron, and its color gives the sign of the wave. Mix in a second
+        state and press Play, and the cloud moves.</figcaption>
+    </figure>
+    <figure>
+      <a href="../images/gallery/central-beam.png"><img src="../images/gallery/central-beam.png"
+        alt="A beam scattering from a hard ball: the shifted radial wave, the cross sections against energy and angle, and a picture of the wave with a shadow behind the ball"
+        width="1632" height="890"></a>
+      <figcaption>A beam meets a hard ball and leaves a shadow. The radial wave (green) differs from the
+        wave without the ball (dashed) by a phase shift, and Cross Sections adds up all of them.</figcaption>
+    </figure>
+    <figure>
+      <a href="../images/gallery/central-lead.png"><img src="../images/gallery/central-lead.png"
+        alt="The levels of a neutron in lead, with dashed lines at the magic numbers 2, 8, 20, 50, 82 and 126, and circles at the measured energies"
+        width="1632" height="890"></a>
+      <figcaption>Neutron levels in lead with the spin&ndash;orbit force. Dashed lines mark the wide gaps,
+        with the number of neutrons that fit in below, and circles are measured energies.</figcaption>
+    </figure>
+  </div>
+
+  <h2>What It Demonstrates</h2>
+  <ul>
+    <li>Linked 2D and 3D views in one application, all following the potential and the energy as you
+      change them</li>
+    <li>Smooth surfaces from data on a grid, with the <code>IsoSurface</code> and
+      <code>Surface3D</code> classes of mdi-3D</li>
+    <li>Slow work done in the background, so that the sliders stay smooth</li>
+    <li>A solver kept separate from the Swing code and checked against exact results, with labs
+      defined in JSON files</li>
+  </ul>
+
+  <h2>Build from source</h2>
+  <pre><code>git clone https://github.com/heddle/mdi_central.git
+cd mdi_central
+mvn compile exec:java</code></pre>
+  <p>MDI Central Potentials requires Java 17 or newer and uses MDI 1.4.1 and mdi-3D 1.0.6, which Maven
+    resolves automatically from Maven Central. Orbitals in 3D need working OpenGL. It is free software
+    under the MIT License.</p>
+</main>
+
+<footer class="site-footer">
+  <p>MDI Companion Site &middot; source on <a href="https://github.com/heddle/mdi-companion">GitHub</a>
+  &middot; core framework by <a href="https://github.com/heddle">David Heddle</a></p>
+</footer>
+
+</body>
+</html>
