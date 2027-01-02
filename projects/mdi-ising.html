@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDI Ising Magnet — A Magnet That Loses Its Magnetism | MDI Companion</title>
+<meta name="description" content="A two-dimensional Ising magnet that you can heat, cool and paint while it runs, built on MDI, with its magnetization measured against Onsager's exact result.">
+<link rel="icon" href="../images/mdilogo.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><img src="../images/mdilogo.png" alt="MDI logo"> MDI Companion</a>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="mdi.html" class="active">Projects</a>
+      <a href="figures.html">Figures</a>
+      <a href="../documentation.html">Documentation</a>
+      <a href="../errata.html">Errata</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>MDI Ising Magnet</h1>
+  <p class="lede">A small magnet made of spins that each point up or down. Every spin would rather
+    match its neighbors, and heat flips them at random. Cool it and patches grow. Warm it past one
+    sharp temperature and the magnet is gone.</p>
+
+  <p><a href="https://github.com/heddle/mdi_ising">View mdi_ising on GitHub</a> &middot;
+    <a href="https://github.com/heddle/mdi_ising/releases/latest">Latest release</a></p>
+
+  <p><a href="https://github.com/heddle/mdi_ising/releases/latest/download/mdi_ising-runnable.zip">Download the latest runnable ZIP</a></p>
+  <p>Extract the ZIP, open a terminal in the extracted folder, and run
+    <code>java -jar mdi_ising.jar</code>. Use Java 17 or newer and keep the bundled
+    <code>lib</code> folder next to the JAR. No Maven build is required.</p>
+
+  <p>Before publication, the release workflow smoke-tests the runnable ZIP on Linux, Windows, Intel macOS, and Apple Silicon macOS with Java 17, launching it without Maven.</p>
+
+  <h2>Getting Started</h2>
+  <p>Press <strong>Run</strong> and move the temperature slider while the spins flip. Near 2.27 there
+    are patches of every size, and above that they fall apart. <strong>All up</strong> starts as if
+    very cold, and <strong>Shuffle</strong> as if very hot. Drag over the spins to turn them up, or
+    hold Shift to turn them down.</p>
+  <p>Press <strong>Measure</strong> to warm a second magnet in steps and see how much of its magnetism
+    is left at each temperature. The <strong>i</strong> button on each view explains how to use it and
+    the physics behind it.</p>
+
+  <h2 id="gallery">Gallery</h2>
+  <div class="gallery-grid">
+    <figure>
+      <a href="../images/gallery/ising-critical.png"><img src="../images/gallery/ising-critical.png"
+        alt="Gold and blue patches of many sizes at a temperature of 2.27, the energy and magnetization as the simulation runs, and the measured magnetization falling to zero along the exact curve"
+        width="1536" height="836"></a>
+      <figcaption>Near the critical temperature, with patches of every size. At the lower right, the measured
+        magnetization (dots) follows Lars Onsager&rsquo;s exact result for an endless grid (line). The
+        dots drop more gradually because the grid is small.</figcaption>
+    </figure>
+    <figure>
+      <a href="../images/gallery/ising-patches.png"><img src="../images/gallery/ising-patches.png"
+        alt="Two large patches, gold and blue, with a few stray spins inside each, at a temperature of 1.5"
+        width="1536" height="836"></a>
+      <figcaption>A cold magnet, soon after its spins were shuffled. Patches grow and swallow each other, and the
+        energy falls as their edges get shorter.</figcaption>
+    </figure>
+  </div>
+
+  <h2>What It Demonstrates</h2>
+  <ul>
+    <li>A simulation on its own thread, with MDI&rsquo;s <code>SimulationView</code> keeping the picture
+      and the controls up to date</li>
+    <li>Live sPlot curves that grow as the simulation runs</li>
+    <li>A long measurement done in the background, with progress and a Cancel button</li>
+    <li>A small program, with a model kept separate from the Swing code and checked against
+      exact results</li>
+  </ul>
+
+  <h2>Build from source</h2>
+  <pre><code>git clone https://github.com/heddle/mdi_ising.git
+cd mdi_ising
+mvn compile exec:java</code></pre>
+  <p>MDI Ising Magnet requires Java 17 or newer and uses MDI 1.6.0, which Maven resolves
+    automatically from Maven Central. It is free software under the MIT License.</p>
+</main>
+
+<footer class="site-footer">
+  <p>MDI Companion Site &middot; source on <a href="https://github.com/heddle/mdi-companion">GitHub</a>
+  &middot; core framework by <a href="https://github.com/heddle">David Heddle</a></p>
+</footer>
+
+</body>
+</html>
